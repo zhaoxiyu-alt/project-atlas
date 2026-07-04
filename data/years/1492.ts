@@ -210,14 +210,39 @@ export const countries1492 = {
 
     x: "48%",
     y: "28%",
-  },
 
+    powers: [
+      "Kingdom of Spain"
+    ],
+
+    people: [
+      "Ferdinand II",
+      "Isabella I"
+    ],
+
+    events: [
+      "Granada fell",
+      "Reconquista completed"
+    ]
+  },
   France: {
     summary:
       "France was recovering after the Hundred Years' War.",
 
     x: "49%",
     y: "24%",
+
+    powers: [
+      "Kingdom of France"
+    ],
+
+    people: [
+      "Charles VIII"
+    ],
+
+    events: [
+      "French recovery after Hundred Years' War"
+    ]
   },
 
   England: {
@@ -226,13 +251,36 @@ export const countries1492 = {
 
     x: "47%",
     y: "20%",
-  },
 
+    powers: [
+      "Kingdom of England"
+    ],
+
+    people: [
+      "Henry VII"
+    ],
+
+    events: [
+      "Tudor consolidation"
+    ]
+  },
   Ottoman: {
     summary:
       "The Ottoman Empire dominated southeastern Europe and the eastern Mediterranean.",
 
     x: "56%",
     y: "29%",
+
+    powers: [
+      "Ottoman Empire"
+    ],
+
+    people: [
+      "Bayezid II"
+    ],
+
+    events: [
+      "Ottoman expansion"
+    ]
   },
-};
+}

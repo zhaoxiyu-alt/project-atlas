@@ -26,11 +26,14 @@ export default function RegionViewer({ world }: Props) {
     useState<Event | null>(null);
 
   const region = world[selectedRegion];
+  const countryData =
+    selectedCountry
+      ? countries1492[
+      selectedCountry as keyof typeof countries1492
+      ]
+      : null;
 
-  const country =
-    countries1492[
-    selectedCountry as keyof typeof countries1492
-    ];
+
   return (
     <div className="mt-12 grid grid-cols-[2fr_1fr] gap-8">
 
@@ -43,15 +46,25 @@ export default function RegionViewer({ world }: Props) {
         <h2 className="mb-6 text-3xl font-bold">
           📖 {selectedCountry || "Region"} Details
         </h2>
+        {selectedCountry && (
+          <div className="mb-6 rounded-xl bg-blue-50 p-4">
+            <div className="text-sm text-slate-500">
+              Selected Country
+            </div>
 
+            <div className="text-xl font-bold">
+              🏳️ {selectedCountry}
+            </div>
+          </div>
+        )}
         <div className="mb-8">
           <h3 className="mb-2 text-xl font-bold">
             📄 Summary
           </h3>
 
           <p className="leading-8">
-            {country
-              ? country.summary
+            {countryData
+              ? countryData.summary
               : region.summary}
           </p>
         </div>
@@ -61,11 +74,13 @@ export default function RegionViewer({ world }: Props) {
           </h3>
 
           <ul className="space-y-2">
-            {region.powers.map((power) => (
-              <li key={power}>
-                • {power}
-              </li>
-            ))}
+            {(countryData?.powers ?? region.powers).map(
+              (power) => (
+                <li key={power}>
+                  • {power}
+                </li>
+              )
+            )}
           </ul>
         </div>
 
