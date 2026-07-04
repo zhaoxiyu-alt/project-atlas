@@ -4,7 +4,7 @@ import type { World } from "@/types/year";
 import { useState } from "react";
 import WorldMap from "./WorldMap";
 import type { Event } from "@/types/year";
-
+import { countries1492 } from "@/data/years/1492";
 
 type Props = {
   world: World;
@@ -15,6 +15,10 @@ export default function RegionViewer({ world }: Props) {
     "europe" | "asia" | "africa" | "americas"
   >("europe");
 
+
+  const [selectedCountry, setSelectedCountry] =
+    useState("");
+
   const [selectedPerson, setSelectedPerson] =
     useState<Person | null>(null);
 
@@ -23,16 +27,21 @@ export default function RegionViewer({ world }: Props) {
 
   const region = world[selectedRegion];
 
+  const country =
+    countries1492[
+    selectedCountry as keyof typeof countries1492
+    ];
   return (
     <div className="mt-12 grid grid-cols-[2fr_1fr] gap-8">
 
       <WorldMap
-
+        selectedCountry={selectedCountry}
+        onSelectCountry={setSelectedCountry}
       />
       <div className="rounded-2xl border bg-white p-6">
 
         <h2 className="mb-6 text-3xl font-bold">
-          📖 Region Details
+          📖 {selectedCountry || "Region"} Details
         </h2>
 
         <div className="mb-8">
@@ -41,7 +50,9 @@ export default function RegionViewer({ world }: Props) {
           </h3>
 
           <p className="leading-8">
-            {region.summary}
+            {country
+              ? country.summary
+              : region.summary}
           </p>
         </div>
         <div className="mt-8">

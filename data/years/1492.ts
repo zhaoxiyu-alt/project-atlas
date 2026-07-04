@@ -202,3 +202,37 @@ export const year1492: YearData = {
     "The Ottoman Empire remained the dominant power in southeastern Europe.",
   ],
 };
+
+export const countries1492 = {
+  Spain: {
+    summary:
+      "Spain completed the Reconquista and emerged as a unified kingdom under Ferdinand and Isabella.",
+
+    x: "48%",
+    y: "28%",
+  },
+
+  France: {
+    summary:
+      "France was recovering after the Hundred Years' War.",
+
+    x: "49%",
+    y: "24%",
+  },
+
+  England: {
+    summary:
+      "England entered the Tudor era after years of civil conflict.",
+
+    x: "47%",
+    y: "20%",
+  },
+
+  Ottoman: {
+    summary:
+      "The Ottoman Empire dominated southeastern Europe and the eastern Mediterranean.",
+
+    x: "56%",
+    y: "29%",
+  },
+};

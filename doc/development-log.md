@@ -466,3 +466,22 @@ const data = years[year];
 - Add country hotspots on map
 - Support country-level navigation
 - Prepare for interactive historical atlas experience
+
+# 2026-07-03
+
+## Atlas v0.3
+
+完成内容：
+
+- 世界地图组件
+- Region Details 面板
+- 人物详情卡片
+- 事件详情卡片
+- Spain Marker
+- 国家点击交互
+- 浮动国家标签
+- 国家详情联动
+
+状态：
+
+Atlas 第一个可交互原型完成。
