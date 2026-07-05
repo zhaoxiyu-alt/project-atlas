@@ -485,3 +485,15 @@ const data = years[year];
 状态：
 
 Atlas 第一个可交互原型完成。
+2026-07-04
+
+Atlas v0.3
+✓ World Map
+✓ Multi-country Navigation
+✓ Country Detail Panel
+✓ GitHub Published
+## TODO
+
+- [ ] Country data should change based on selected year
+- [ ] Support countries1453
+- [ ] Support countries1776
