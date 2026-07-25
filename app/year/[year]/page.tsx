@@ -1,89 +1,16 @@
 import Link from "next/link";
 import RegionViewer from "./RegionViewer";
+import TimelineEvents from "@/app/components/atlas/TimelineEvents";
 import { years } from "@/data/years";
-
-type Props = {
-  params: Promise<{
-    year: string;
-  }>;
-};
-
+type Props = { params: Promise<{ year: string }> };
 export default async function YearPage({ params }: Props) {
-  const { year } = await params;
-
-  // 目前只有1492的数据
-  const data = years[year];
-
-  if (!data) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <h1 className="text-3xl font-bold">
-          No data for {year}
-        </h1>
-      </main>
-    );
-  }
-
-  return (
-    <main className="min-h-screen bg-slate-100 py-16">
-      <div className="max-w-5xl mx-auto mb-6">
-        <Link
-          href="/"
-          className="text-blue-600 hover:underline"
-        >
-          ← Back to Timeline
-        </Link>
-      </div>
-      <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-10">
-
-        <h1 className="text-5xl font-bold mb-2">
-          🌍 {data.title}
-        </h1>
-
-        <p className="text-xl text-blue-600 font-semibold mb-6">
-          {data.era}
-        </p>
-
-        <p className="text-gray-700 leading-8 mb-10">
-          {data.summary}
-        </p>
-
-        <RegionViewer world={data.world} />
-
-        <h2 className="text-3xl font-bold mt-12 mb-6">
-          📜 Key Events
-        </h2>
-
-        <ul className="list-disc ml-6 space-y-3">
-          {data.keyEvents.map((event) => (
-            <li key={event}>{event}</li>
-          ))}
-        </ul>
-        <div className="flex justify-between mt-12 mb-8">
-          {Number(year) > 1453 ? (
-            <Link
-              href={`/year/${Object.keys(years)[Object.keys(years).indexOf(year) - 1]}`}
-              className="text-blue-600 hover:underline"
-            >
-              ← Previous Year
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          {Object.keys(years).indexOf(year) <
-            Object.keys(years).length - 1 ? (
-            <Link
-              href={`/year/${Object.keys(years)[Object.keys(years).indexOf(year) + 1]}`}
-              className="text-blue-600 hover:underline"
-            >
-              Next Year →
-            </Link>
-          ) : (
-            <div />
-          )}
-        </div>
-      </div>
-    </main>
-  );
+  const { year } = await params; const data = years[year];
+  if (!data) return <main className="flex min-h-screen items-center justify-center bg-slate-100"><h1>No data for {year}</h1></main>;
+  return (<main className="min-h-screen bg-slate-100">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"><div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-8"><Link href="/" className="text-blue-600">← Back</Link><div className="flex gap-6 text-sm font-semibold">{Object.keys(years).map(y => <Link key={y} href={`/year/${y}`} className={y === year ? "rounded-full bg-blue-600 px-4 py-2 text-white" : "text-slate-500 hover:text-slate-800"}>{y}</Link>)}</div><div className="w-16" /></div></header>
+    <div className="mx-auto max-w-7xl px-8 pt-3 pb-8">
+      <section className="mb-3"><div className="flex items-center gap-3"><span className="text-4xl">🌍</span><h1 className="text-[48px] font-black leading-none tracking-tight">{data.title}</h1><span className="rounded-full bg-blue-100 px-3 py-1.5 text-sm font-semibold text-blue-700">{data.era}</span></div><p className="mt-2 max-w-4xl text-[15px] leading-6 text-slate-600">{data.summary}</p></section>
+      <RegionViewer world={data.world} countries={data.countries} />
+      <section className="mt-6"><TimelineEvents events={data.keyEvents} /></section>
+    </div></main>)
 }

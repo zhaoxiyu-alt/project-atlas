@@ -1,4 +1,6 @@
 import type { YearData } from "@/types/year";
+import { countries1492 } from "@/data/countries/1492";
+
 export const year1492: YearData = {
   title: "1492 AD",
 
@@ -70,6 +72,12 @@ export const year1492: YearData = {
             "Created the foundation of modern Spain.",
         },
       ],
+      countries: [
+        "Spain",
+        "France",
+        "England",
+        "Ottoman Empire"
+      ],
     },
 
     asia: {
@@ -111,6 +119,11 @@ export const year1492: YearData = {
             "Promoted cultural and economic exchange.",
         },
       ],
+      countries: [
+        "Ming Dynasty",
+        "Ashikaga Shogunate",
+        "Delhi Sultanate",
+      ],
     },
     africa: {
       summary:
@@ -150,6 +163,10 @@ export const year1492: YearData = {
           impact:
             "Expanded trade and political influence across the region.",
         },
+      ],
+      countries: [
+        "Songhai Empire",
+        "Mamluk Sultanate"
       ],
     },
 
@@ -191,96 +208,45 @@ export const year1492: YearData = {
             "Established a powerful political and military state.",
         },
       ],
+      countries: [
+        "Aztec Empire",
+        "Inca Empire"
+      ],
     },
   },
 
   keyEvents: [
-    "Christopher Columbus reached the Americas.",
-    "The Kingdom of Granada fell to Spain.",
-    "Spain completed the Reconquista.",
-    "The Ming Dynasty remained one of the world's strongest empires.",
-    "The Ottoman Empire remained the dominant power in southeastern Europe.",
+    {
+      title: "Columbus reached the Americas",
+      location: "Caribbean",
+      description:
+        "Christopher Columbus landed in the Caribbean, beginning sustained contact between Europe and the Americas.",
+    },
+    {
+      title: "Fall of Granada",
+      location: "Spain",
+      description:
+        "The last Muslim kingdom on the Iberian Peninsula surrendered to Castile.",
+    },
+    {
+      title: "Reconquista Completed",
+      location: "Spain",
+      description:
+        "Spain unified under Ferdinand and Isabella after centuries of conflict.",
+    },
+    {
+      title: "Ming Dynasty Prosperity",
+      location: "China",
+      description:
+        "The Ming Empire remained one of the world's strongest states.",
+    },
+    {
+      title: "Ottoman Expansion",
+      location: "Southeastern Europe",
+      description:
+        "The Ottoman Empire continued to dominate the eastern Mediterranean.",
+    },
   ],
+
+  countries: countries1492,
 };
-
-export const countries1492 = {
-  Spain: {
-    summary:
-      "Spain completed the Reconquista and emerged as a unified kingdom under Ferdinand and Isabella.",
-
-    x: "48%",
-    y: "28%",
-
-    powers: [
-      "Kingdom of Spain"
-    ],
-
-    people: [
-      "Ferdinand II",
-      "Isabella I"
-    ],
-
-    events: [
-      "Granada fell",
-      "Reconquista completed"
-    ]
-  },
-  France: {
-    summary:
-      "France was recovering after the Hundred Years' War.",
-
-    x: "49%",
-    y: "24%",
-
-    powers: [
-      "Kingdom of France"
-    ],
-
-    people: [
-      "Charles VIII"
-    ],
-
-    events: [
-      "French recovery after Hundred Years' War"
-    ]
-  },
-
-  England: {
-    summary:
-      "England entered the Tudor era after years of civil conflict.",
-
-    x: "47%",
-    y: "20%",
-
-    powers: [
-      "Kingdom of England"
-    ],
-
-    people: [
-      "Henry VII"
-    ],
-
-    events: [
-      "Tudor consolidation"
-    ]
-  },
-  Ottoman: {
-    summary:
-      "The Ottoman Empire dominated southeastern Europe and the eastern Mediterranean.",
-
-    x: "56%",
-    y: "29%",
-
-    powers: [
-      "Ottoman Empire"
-    ],
-
-    people: [
-      "Bayezid II"
-    ],
-
-    events: [
-      "Ottoman expansion"
-    ]
-  },
-}
